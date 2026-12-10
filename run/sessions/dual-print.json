@@ -1,0 +1,79 @@
+{
+  "operations": [
+    {
+      "as": "dual-plan",
+      "op": "schedule",
+      "args": [
+        {
+          "id": "lesson",
+          "mode": "rotate",
+          "sittings": [
+            {
+              "id": "east-class",
+              "scope": {
+                "lesson": "lesson",
+                "cabinet": "east",
+                "rig": "wood-jig",
+                "take": "e-two"
+              },
+              "begin": 30,
+              "end": 40,
+              "survey": "east-gauge"
+            },
+            {
+              "id": "west-class",
+              "scope": {
+                "lesson": "lesson",
+                "cabinet": "west",
+                "rig": "wood-jig",
+                "take": "w-two"
+              },
+              "begin": 40,
+              "end": 50,
+              "survey": "west-gauge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "dual-layout",
+      "op": "mount",
+      "args": [
+        {
+          "id": "dual-layout",
+          "title": "双箱轮用灯笼片（卡槽方向固定，不翻装）",
+          "sheets": [
+            {
+              "id": "common-lantern",
+              "layers": [
+                {
+                  "exercise": "lantern",
+                  "direction": "paper"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "dual-ticket",
+      "op": "authorize",
+      "args": [
+        {
+          "id": "dual-ticket",
+          "lesson": "lesson",
+          "layout": "dual-layout",
+          "lot": "class-stock",
+          "operator": "梅",
+          "issued": 29,
+          "assignments": {
+            "east-class": "common-lantern",
+            "west-class": "common-lantern"
+          }
+        }
+      ]
+    }
+  ]
+}

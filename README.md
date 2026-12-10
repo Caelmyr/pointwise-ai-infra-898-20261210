@@ -20,6 +20,12 @@ python -m shadowfolio fault-replay
 
 工作台把素材、灯箱、料簿、曝光、校尺、排期、领片都存入一个 SQLite 库。指令流每个笔画由 `move` 开始，若干 `draw` 跟随，最终以 `lift` 收笔。课后归还后才允许下一堂课领取同一张轮用片。
 
+### 双面课的朝向核对与领取保护
+
+平方校尺只核对标记对间距，镜像摆放会得到完全相同的报告；`orientation-review scope through` 进一步用原始三标记三角形的有向手性（`direct→front`、`mirrored→rear`）与有效观察员 `face` 签注对账，只接受同一 scope、截止前、active、三标记齐全且尺检 clear 的读数。`evidence-conflicts` 扫描所有范围，列出有效复测互相矛盾时受影响的曝光记录和课程。`claim` 以领取时刻为截止执行该核对，同范围矛盾时返回 `evidence-conflict`（CLI 退出 2、HTTP 409）且不写领取、不扣片；`sheet-orientation layout sheet` 解析领取流同一摘要的 CSV，逐笔证明镜像是否改变笔边（对称灯笼为 `all_mirror_invariant=true`，袖口则列为受影响动作）。
+
+`run/run_all.sh` 用 `fixtures/lesson.json` 与 `fixtures/lesson-control.json` 建两个对照库，完成东箱 30–40、西箱 40–50 的 rotate 灯笼轮用发片（耗 1 张），再分别追加 `fixtures/recheck-other.json`（旧 take，领取正常）与 `fixtures/recheck-current.json`（同范围矛盾，领取被保护），最后由 `run/recheck.py` 换进程复查回执、库存与幂等重复领取；完整证据见 `run/REPORT.md`。
+
 ## HTTP 工作台
 
 ```bash

@@ -1,0 +1,32 @@
+{
+  "operations": [
+    {
+      "as": "west-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "west", "rig": "wood-jig", "take": "w-two"},
+        43
+      ]
+    },
+    {
+      "as": "conflicts",
+      "op": "evidence-conflicts",
+      "args": [43]
+    },
+    {
+      "as": "register",
+      "op": "register",
+      "args": ["dual-ticket"]
+    },
+    {
+      "as": "stock",
+      "op": "stock",
+      "args": ["class-stock"]
+    },
+    {
+      "as": "board",
+      "op": "board",
+      "args": ["dual-ticket", 49]
+    }
+  ]
+}

@@ -76,3 +76,13 @@ class CameraArchive:
         matched = set(key(observer) for observer in listing(observers, 1, 128))
         result = self.exact(location, through)['witnesses']
         return [entry for entry in result if entry['observer'] in matched and entry['active']]
+
+    def orientation_review(self, location, through):
+        from .orientation import build_review
+        location = scope(location)
+        through = number(through, 0, 1_000_000_000)
+        return build_review(self.db, location, through)
+
+    def conflicts(self, through=1_000_000_000, lesson=None, cabinet=None):
+        from .orientation import conflict_scan
+        return conflict_scan(self.db, through, lesson, cabinet)

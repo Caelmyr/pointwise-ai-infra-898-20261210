@@ -2,6 +2,8 @@ import json
 
 from ..desk import DeskError, encode, fingerprint, key, required
 from ..edition import TransparencyPress
+from ..exposure import CameraArchive
+from ..exposure.orientation import CONFLICT_CODE, compact_review, conflict_message
 from .receipts import acknowledgement, claim_form, claim_row, count_states, deliver_owned, pickup, receipt_form, status
 
 
@@ -22,6 +24,10 @@ class PickUpCounter:
         request = claim_form(raw)
         destination, page = self.press.delivery(request['ticket'], request['sitting'])
         pickup(request, destination)
+        review = CameraArchive(self.db).orientation_review(destination['scope'], request['at'])
+        if review['status'] == 'contradiction':
+            raise DeskError(CONFLICT_CODE, conflict_message(review))
+        orientation = compact_review(review)
         existing = self.db.execute('SELECT body FROM claims WHERE ticket=? AND sitting=?',
                                    (request['ticket'], request['sitting'])).fetchone()
         if existing:
@@ -34,7 +40,8 @@ class PickUpCounter:
             token = claim_row(claim_id, request, destination)
             self.db.execute('INSERT INTO claims VALUES(?,?,?,?)',
                             (claim_id, request['ticket'], request['sitting'], encode(token)))
-        return {'claim': token, 'drawing': page['instructions'], 'exercises': destination['exercises']}
+        return {'claim': token, 'drawing': page['instructions'],
+                'exercises': destination['exercises'], 'orientation': orientation}
 
     def _check_return(self, request, destination):
         occupied = self.db.execute('SELECT c.body,r.body AS released FROM claims c LEFT JOIN receipts r ON r.id=c.id '

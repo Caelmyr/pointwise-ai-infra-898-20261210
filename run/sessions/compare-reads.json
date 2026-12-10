@@ -1,0 +1,40 @@
+{
+  "operations": [
+    {
+      "as": "west-report",
+      "op": "survey-result",
+      "args": ["west-gauge"]
+    },
+    {
+      "as": "east-report",
+      "op": "survey-result",
+      "args": ["east-gauge"]
+    },
+    {
+      "as": "west-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "west", "rig": "wood-jig", "take": "w-two"},
+        18
+      ]
+    },
+    {
+      "as": "east-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "east", "rig": "wood-jig", "take": "e-two"},
+        18
+      ]
+    },
+    {
+      "as": "west-timeline",
+      "op": "timeline",
+      "args": ["lesson", "west"]
+    },
+    {
+      "as": "conflicts",
+      "op": "evidence-conflicts",
+      "args": [18]
+    }
+  ]
+}

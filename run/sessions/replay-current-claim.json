@@ -1,0 +1,17 @@
+{
+  "operations": [
+    {
+      "as": "west-blocked-pick",
+      "op": "claim",
+      "args": [
+        {
+          "ticket": "dual-ticket",
+          "sitting": "west-class",
+          "cabinet": "west",
+          "staff": "mei",
+          "at": 43
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "operations": [
+    {
+      "as": "west-pick",
+      "op": "claim",
+      "args": [
+        {
+          "ticket": "dual-ticket",
+          "sitting": "west-class",
+          "cabinet": "west",
+          "staff": "mei",
+          "at": 43
+        }
+      ]
+    },
+    {
+      "as": "west-back",
+      "op": "return",
+      "args": [
+        {
+          "claim": {"from": ["west-pick", "claim", "id"]},
+          "digest": {"from": ["west-pick", "claim", "digest"]},
+          "at": 47
+        }
+      ]
+    },
+    {
+      "as": "west-receipt",
+      "op": "receipt",
+      "args": [{"from": ["west-pick", "claim", "id"]}]
+    },
+    {
+      "as": "register",
+      "op": "register",
+      "args": ["dual-ticket"]
+    },
+    {
+      "as": "stock",
+      "op": "stock",
+      "args": ["class-stock"]
+    },
+    {
+      "as": "west-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "west", "rig": "wood-jig", "take": "w-two"},
+        43
+      ]
+    },
+    {
+      "as": "other-take-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "west", "rig": "wood-jig", "take": "w-one"},
+        43
+      ]
+    },
+    {
+      "as": "conflicts",
+      "op": "evidence-conflicts",
+      "args": [43]
+    }
+  ]
+}

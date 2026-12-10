@@ -69,6 +69,35 @@ class DrawingDesk:
         page = self.page(name, sheet_id)
         return {'sheet': sheet_id, 'digest': page['digest'], 'tools': tool_budget(page['instructions'])}
 
+    def sheet_orientation_proof(self, name, sheet_id):
+        """Prove from the real controller stream which strokes survive a flip.
+
+        The check parses the exact CSV that ``claim`` hands to the lamp and
+        compares each stroke's undirected pen edges with their reflection about
+        the sheet's flip axis.  A mirror-invariant sheet (for example the
+        symmetric lantern) contains no action that an orientation contradiction
+        could change; an asymmetric cuff stroke is reported as affected.
+        """
+        page = self.page(name, sheet_id)
+        axis = page['meta']['surface']['axis']
+        strokes = []
+        affected = []
+        for stroke in segments(page['instructions']):
+            invariant = stroke_mirror_invariant(stroke['path'], axis)
+            item = {
+                'exercise': stroke['exercise'], 'stroke': stroke['stroke'],
+                'tool': stroke['tool'], 'points': stroke['path'],
+                'mirror_invariant': invariant,
+                'mirrored_points': reflected_path(stroke['path'], axis),
+            }
+            strokes.append(item)
+            if not invariant:
+                affected.append({'exercise': stroke['exercise'], 'stroke': stroke['stroke'],
+                                 'tool': stroke['tool']})
+        return {'layout': name, 'sheet': sheet_id, 'digest': page['digest'], 'axis': axis,
+                'strokes': strokes, 'all_mirror_invariant': not affected,
+                'affected_actions': affected}
+
 
 def segments(stream):
     reader = csv.reader(io.StringIO(stream))
@@ -122,3 +151,18 @@ def tool_budget(stream):
         current['pen_down_grid_units'] += moves
         current['lifts'] += 1
     return totals
+
+
+def edge_set(path):
+    """Undirected pen edges of a plotted path, order independent."""
+    points = [(int(x), int(y)) for x, y in path]
+    return {tuple(sorted((first, second))) for first, second in zip(points, points[1:])}
+
+
+def reflected_path(path, axis):
+    return [[2 * axis - x, y] for x, y in path]
+
+
+def stroke_mirror_invariant(path, axis):
+    """True when mirroring the stroke about the paper axis redraws the same edges."""
+    return edge_set(path) == edge_set(reflected_path(path, axis))

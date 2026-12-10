@@ -37,7 +37,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 raise DeskError('arguments', str(exc)) from exc
             output = self.server.workbench.run(name, *args)
         except DeskError as exc:
-            status = 404 if exc.code == 'missing' else 409 if exc.code in {'conflict', 'claimed', 'in-use'} else 422
+            status = 404 if exc.code == 'missing' else 409 if exc.code in {
+                'conflict', 'claimed', 'in-use', 'evidence-conflict'} else 422
             self.reply(status, {'error': exc.code, 'message': str(exc)})
         except (ValueError, UnicodeError) as exc:
             self.reply(400, {'error': 'json', 'message': str(exc)})

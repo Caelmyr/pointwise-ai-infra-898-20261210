@@ -5,13 +5,19 @@
 | 工作域 | 数据职责 | 操作 |
 |---|---|---|
 | `folio` | 素材坐标、灯箱、库存批号和实际耗用 | `exercise`, `cabinet`, `stock` |
-| `exposure` | 原始取景和到场签注，按曝光查证和转存 | `capture`, `capture-evidence` |
+| `exposure` | 原始取景和到场签注，按曝光查证和转存；标记手性与签注朝向对账、矛盾追溯 | `capture`, `capture-evidence`, `orientation-review`, `evidence-conflicts` |
 | `gauge` | 校尺版本、有名标记间距、报告追溯 | `ruler`, `survey` |
-| `artwork` | 分层描线、坐标变换和控制台指令 | `mount`, `preview` |
+| `artwork` | 分层描线、坐标变换和控制台指令；实际笔画的镜像适用性证明 | `mount`, `preview`, `sheet-orientation` |
 | `booking` | 重叠排期检查、轮转窗口、片位分配 | `schedule`, `itinerary` |
 | `edition` | 印制票、耗材核销和取片目标 | `authorize`, `docket` |
-| `handoff` | 灯箱领片、重取绘制流和归还事实 | `claim`, `return` |
+| `handoff` | 灯箱领片、重取绘制流和归还事实；领取入口的同范围朝向矛盾保护 | `claim`, `return` |
 
 曝光表通过 `(lesson,cabinet,rig,take,at)` 索引查询，保留录入字符和读取时间。尺检、排期和印片票记录约定的标尺及取景范围。工作台在每个操作用一个 SQLite 事务。印片插入失败时耗材跟随回滚，成功重放同一印片指令不重复扣片。库存不足、版面放不进灯箱或偏离原票都会返回明确错误。控制台读取路径时校验绘制指令的坐标和笔状态，并以所领图样的摘要匹配回执。归还后的指令可以查阅历史回执，当次重取入口停止供片。
+
+## 双面课的朝向核对与领取保护
+
+平方间距只决定三角形形状，不区分镜像：西箱两次校尺可以同为零误差，而原始三标记的有向手性与观察员签注的 `face` 支持相反的观察面。`exposure.orientation` 把每幅尺检 `clear` 的原始图像换算为 `direct/mirrored` 手性并按夹具约定映射到 `front/rear`，再与同范围有效签注、灯箱登记面相互核对；截止时刻、active 位、缺点和旧 take 都在表决前过滤。同一 `(lesson,cabinet,rig,take)` 下若出现两组互斥的有效朝向，`orientation-review` 判为 `contradiction`，`evidence-conflicts` 跨库列出受影响的曝光记录和课程。
+
+`claim` 在窗口与灯箱核对之后、写入凭据之前执行该核对，截止时刻取领取时间：矛盾未消解时以 `evidence-conflict` 失败关闭，不产生 claim、不动料簿；同一请求的幂等重放和进程重启后的复查都得到同一结论。交付方式由课堂选择决定：东先西后、卡槽方向固定且不允许为西箱翻装时，本堂课采用 `rotate` 模式把仅含镜像对称灯笼的一张 `common-lantern` 片按序轮用两箱，耗片 1 张；`sheet-orientation` 直接解析领取流同一摘要的 CSV，证明 rim/wick 的笔边集在纸面轴镜像后不变（`affected_actions=[]`），因此同范围朝向矛盾不会改变任何已交付动作。含袖口的专片（无论 `paper` 还是 `reverse`）其 cuff/elbow 均被证明为朝向敏感，正是矛盾时领取入口要保护的片。
 
 公开对象由各业务包门面导出，对外入口共用动作映射。`session` 中每项单独提交，可逐项排查重复建档与潜在写入冲突。入门示例使用独立数据库便于恢复到初始耗材。部署只发布到本机回环网卡，灯箱数据按明确的教室操作员键保存，工作台不负责身份认证或实际控制灯箱电器。

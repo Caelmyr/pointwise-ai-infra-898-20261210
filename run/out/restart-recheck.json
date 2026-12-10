@@ -1,0 +1,264 @@
+{
+  "databases": {
+    "main": {
+      "chosen_rotate_sheet": {
+        "affected_actions": [],
+        "all_mirror_invariant": true,
+        "sheet": "common-lantern",
+        "strokes": [
+          [
+            "lantern",
+            "rim",
+            true
+          ],
+          [
+            "lantern",
+            "wick",
+            true
+          ]
+        ]
+      },
+      "path": "/workspace/run/db/main.db",
+      "receipts": [
+        {
+          "at": 40,
+          "claim_id": "take-6f2bc505633c9a65dbf07b075e0355",
+          "digest_matches_token": true
+        },
+        {
+          "at": 47,
+          "claim_id": "take-807f1007450b1f48b60fef78e4015c",
+          "digest_matches_token": true
+        }
+      ],
+      "register": [
+        {
+          "cabinet": "east",
+          "claim_at": 33,
+          "claim_id": "take-6f2bc505633c9a65dbf07b075e0355",
+          "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+          "receipt": {
+            "at": 40,
+            "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+            "sheet": "common-lantern"
+          },
+          "sheet": "common-lantern",
+          "sitting": "east-class"
+        },
+        {
+          "cabinet": "west",
+          "claim_at": 43,
+          "claim_id": "take-807f1007450b1f48b60fef78e4015c",
+          "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+          "receipt": {
+            "at": 47,
+            "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+            "sheet": "common-lantern"
+          },
+          "sheet": "common-lantern",
+          "sitting": "west-class"
+        }
+      ],
+      "stock": {
+        "left": 1,
+        "sheets": 2,
+        "usage": [
+          {
+            "amount": 1,
+            "ticket": "dual-ticket"
+          }
+        ]
+      }
+    },
+    "replay-current": {
+      "conflicts": [
+        {
+          "affected_images": [
+            "onscope-camera",
+            "west-a"
+          ],
+          "affected_witnesses": [
+            "onscope-note",
+            "west-note"
+          ],
+          "cabinet": "west",
+          "cabinet_face": "rear",
+          "excluded": [],
+          "lesson": "lesson",
+          "positions": [
+            {
+              "face": "front",
+              "geometry_images": [
+                "onscope-camera"
+              ],
+              "records": [
+                "onscope-camera",
+                "onscope-note"
+              ],
+              "witnesses": [
+                "onscope-note"
+              ]
+            },
+            {
+              "face": "rear",
+              "geometry_images": [
+                "west-a"
+              ],
+              "records": [
+                "west-a",
+                "west-note"
+              ],
+              "witnesses": [
+                "west-note"
+              ]
+            }
+          ],
+          "scope": {
+            "cabinet": "west",
+            "lesson": "lesson",
+            "rig": "wood-jig",
+            "take": "w-two"
+          },
+          "status": "contradiction",
+          "take": "w-two"
+        }
+      ],
+      "orientation": {
+        "affected_images": [
+          "onscope-camera",
+          "west-a"
+        ],
+        "affected_witnesses": [
+          "onscope-note",
+          "west-note"
+        ],
+        "positions": [
+          {
+            "face": "front",
+            "geometry_images": [
+              "onscope-camera"
+            ],
+            "records": [
+              "onscope-camera",
+              "onscope-note"
+            ],
+            "witnesses": [
+              "onscope-note"
+            ]
+          },
+          {
+            "face": "rear",
+            "geometry_images": [
+              "west-a"
+            ],
+            "records": [
+              "west-a",
+              "west-note"
+            ],
+            "witnesses": [
+              "west-note"
+            ]
+          }
+        ],
+        "status": "contradiction",
+        "supported_face": null
+      },
+      "path": "/workspace/run/db/replay-current.db",
+      "register": [],
+      "repeat_claim_attempt": {
+        "code": "evidence-conflict",
+        "message": "同一曝光范围 lesson/west/wood-jig/w-two 在截止 43 前的有效复测支持互相矛盾的纸面朝向：观察面 front（几何读数 onscope-camera；签注 onscope-note）；观察面 rear（几何读数 west-a；签注 west-note）。受影响曝光记录 images=onscope-camera,west-a witnesses=onscope-note,west-note；请先用 orientation-review/evidence-conflicts 与 surveys-compare 核查受影响曝光和课程，矛盾消解前领取入口不发放该范围的描线片"
+      },
+      "scopes_checked": 3,
+      "stock_after_repeat": {
+        "left": 1,
+        "sheets": 2,
+        "usage": [
+          {
+            "amount": 1,
+            "ticket": "dual-ticket"
+          }
+        ]
+      },
+      "stock_before_repeat": {
+        "left": 1,
+        "sheets": 2,
+        "usage": [
+          {
+            "amount": 1,
+            "ticket": "dual-ticket"
+          }
+        ]
+      }
+    },
+    "replay-other": {
+      "debited_twice": false,
+      "orientation": {
+        "recommended_direction": "reverse",
+        "status": "consistent",
+        "supported_face": "rear"
+      },
+      "path": "/workspace/run/db/replay-other.db",
+      "receipt": {
+        "at": 47,
+        "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+        "sheet": "common-lantern"
+      },
+      "register_after_repeat": [
+        {
+          "cabinet": "west",
+          "claim_at": 43,
+          "claim_id": "take-807f1007450b1f48b60fef78e4015c",
+          "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+          "receipt": {
+            "at": 47,
+            "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+            "sheet": "common-lantern"
+          },
+          "sheet": "common-lantern",
+          "sitting": "west-class"
+        }
+      ],
+      "register_before_repeat": [
+        {
+          "cabinet": "west",
+          "claim_at": 43,
+          "claim_id": "take-807f1007450b1f48b60fef78e4015c",
+          "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+          "receipt": {
+            "at": 47,
+            "digest": "0b23bdface49db0cfa7682f37f002540f9568ab923a1b72e3ed2340f2d4665ee",
+            "sheet": "common-lantern"
+          },
+          "sheet": "common-lantern",
+          "sitting": "west-class"
+        }
+      ],
+      "repeat_claim_id": "take-807f1007450b1f48b60fef78e4015c",
+      "repeat_drawing_has_lantern_rim": true,
+      "repeat_drawing_has_no_sleeve": true,
+      "repeat_matches_stored": true,
+      "stock_after_repeat": {
+        "left": 1,
+        "sheets": 2,
+        "usage": [
+          {
+            "amount": 1,
+            "ticket": "dual-ticket"
+          }
+        ]
+      },
+      "stock_before_repeat": {
+        "left": 1,
+        "sheets": 2,
+        "usage": [
+          {
+            "amount": 1,
+            "ticket": "dual-ticket"
+          }
+        ]
+      }
+    }
+  },
+  "process": "recheck.py"
+}

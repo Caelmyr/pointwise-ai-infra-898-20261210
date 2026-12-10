@@ -1,0 +1,57 @@
+{
+  "replay-current": {
+    "claim_http_status": 409,
+    "db": "replay-current.db",
+    "error_code": "evidence-conflict",
+    "health": 200,
+    "message_head": "同一曝光范围 lesson/west/wood-jig/w-two 在截止 43 前的有效复测支持互相矛盾的纸面朝向：观察面 front（几何读数 onscope-camera；签注 onscope-note）；观察面 rear（几何读数 west-a；签注 west-note）。受影响曝光记录 images=onsc",
+    "new_routes_present": [
+      "/api/evidence-conflicts",
+      "/api/orientation-review",
+      "/api/sheet-orientation"
+    ],
+    "stock_after_block": {
+      "left": 1,
+      "usage": [
+        {
+          "amount": 1,
+          "ticket": "dual-ticket"
+        }
+      ]
+    }
+  },
+  "replay-other": {
+    "claim_http_status": 200,
+    "claim_id": "take-807f1007450b1f48b60fef78e4015c",
+    "db": "replay-other.db",
+    "drawing_has_no_sleeve": true,
+    "drawing_lantern_rim": true,
+    "health": 200,
+    "new_routes_present": [
+      "/api/evidence-conflicts",
+      "/api/orientation-review",
+      "/api/sheet-orientation"
+    ],
+    "orientation": {
+      "affected_images": [],
+      "affected_witnesses": [],
+      "cabinet_agrees": true,
+      "cabinet_face": "rear",
+      "geometry_support": {
+        "front": [],
+        "rear": [
+          "west-a"
+        ]
+      },
+      "recommended_direction": "reverse",
+      "status": "consistent",
+      "supported_face": "rear",
+      "witness_support": {
+        "front": [],
+        "rear": [
+          "west-note"
+        ]
+      }
+    }
+  }
+}

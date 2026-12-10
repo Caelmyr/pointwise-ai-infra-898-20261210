@@ -1,0 +1,14 @@
+== 1. demo (ordinary intro class, repeatable) ==
+demo exit=0 (var/shadowfolio.db keeps the intro receipt)
+== 2. two fresh libraries: lesson.json vs lesson-control.json ==
+== 3. main double-box class: rotate one lantern sheet, east 30-40 / west 40-50 ==
+== 4. signed-and-printed but unclaimed snapshot, duplicated ==
+== 5a. replay A: append recheck-other (old w-one take) -> west claim survives ==
+== 5b. replay B: append recheck-current (same w-two contradiction) -> claim blocked ==
+replay-current claim CLI exit=2 (expect 2)
+== 6. fresh-process restart re-check + idempotent repeat claims ==
+== 7. full unit suite ==
+Ran 67 tests in 1.767s
+
+OK
+ALL STEPS COMPLETE. Transcripts in run/out, databases in run/db.

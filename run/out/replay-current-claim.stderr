@@ -1,0 +1,1 @@
+{"error":"evidence-conflict","message":"同一曝光范围 lesson/west/wood-jig/w-two 在截止 43 前的有效复测支持互相矛盾的纸面朝向：观察面 front（几何读数 onscope-camera；签注 onscope-note）；观察面 rear（几何读数 west-a；签注 west-note）。受影响曝光记录 images=onscope-camera,west-a witnesses=onscope-note,west-note；请先用 orientation-review/evidence-conflicts 与 surveys-compare 核查受影响曝光和课程，矛盾消解前领取入口不发放该范围的描线片"}

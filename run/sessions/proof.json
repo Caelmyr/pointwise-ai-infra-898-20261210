@@ -1,0 +1,45 @@
+{
+  "operations": [
+    {
+      "as": "sleeve-layout",
+      "op": "mount",
+      "args": [
+        {
+          "id": "sleeve-layout",
+          "title": "专片对照：两箱灯笼加同向袖口",
+          "sheets": [
+            {
+              "id": "east-plate",
+              "layers": [
+                {"exercise": "lantern", "direction": "paper"},
+                {"exercise": "sleeve", "direction": "paper"}
+              ]
+            },
+            {
+              "id": "west-plate",
+              "layers": [
+                {"exercise": "lantern", "direction": "paper"},
+                {"exercise": "sleeve", "direction": "reverse"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "chosen-rotate-proof",
+      "op": "sheet-orientation",
+      "args": ["dual-layout", "common-lantern"]
+    },
+    {
+      "as": "east-dedicated-proof",
+      "op": "sheet-orientation",
+      "args": ["sleeve-layout", "east-plate"]
+    },
+    {
+      "as": "west-dedicated-proof",
+      "op": "sheet-orientation",
+      "args": ["sleeve-layout", "west-plate"]
+    }
+  ]
+}

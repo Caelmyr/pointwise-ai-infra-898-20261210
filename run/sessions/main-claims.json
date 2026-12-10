@@ -1,0 +1,103 @@
+{
+  "operations": [
+    {
+      "as": "east-pick",
+      "op": "claim",
+      "args": [
+        {
+          "ticket": "dual-ticket",
+          "sitting": "east-class",
+          "cabinet": "east",
+          "staff": "mei",
+          "at": 33
+        }
+      ]
+    },
+    {
+      "as": "east-back",
+      "op": "return",
+      "args": [
+        {
+          "claim": {"from": ["east-pick", "claim", "id"]},
+          "digest": {"from": ["east-pick", "claim", "digest"]},
+          "at": 40
+        }
+      ]
+    },
+    {
+      "as": "west-pick",
+      "op": "claim",
+      "args": [
+        {
+          "ticket": "dual-ticket",
+          "sitting": "west-class",
+          "cabinet": "west",
+          "staff": "mei",
+          "at": 43
+        }
+      ]
+    },
+    {
+      "as": "west-back",
+      "op": "return",
+      "args": [
+        {
+          "claim": {"from": ["west-pick", "claim", "id"]},
+          "digest": {"from": ["west-pick", "claim", "digest"]},
+          "at": 47
+        }
+      ]
+    },
+    {
+      "as": "east-receipt",
+      "op": "receipt",
+      "args": [{"from": ["east-pick", "claim", "id"]}]
+    },
+    {
+      "as": "west-receipt",
+      "op": "receipt",
+      "args": [{"from": ["west-pick", "claim", "id"]}]
+    },
+    {
+      "as": "register",
+      "op": "register",
+      "args": ["dual-ticket"]
+    },
+    {
+      "as": "stock",
+      "op": "stock",
+      "args": ["class-stock"]
+    },
+    {
+      "as": "east-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "east", "rig": "wood-jig", "take": "e-two"},
+        40
+      ]
+    },
+    {
+      "as": "west-orientation",
+      "op": "orientation-review",
+      "args": [
+        {"lesson": "lesson", "cabinet": "west", "rig": "wood-jig", "take": "w-two"},
+        47
+      ]
+    },
+    {
+      "as": "conflicts",
+      "op": "evidence-conflicts",
+      "args": [47]
+    },
+    {
+      "as": "docket",
+      "op": "docket",
+      "args": ["dual-ticket"]
+    },
+    {
+      "as": "coverage",
+      "op": "coverage",
+      "args": ["dual-ticket"]
+    }
+  ]
+}
