@@ -1,0 +1,6 @@
+[project]
+name = "shadowfolio"
+version = "1.0.0"
+description = "Calibrate, print and hand off shadow theatre tracing transparencies"
+requires-python = ">=3.11"
+dependencies = []

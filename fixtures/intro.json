@@ -1,0 +1,376 @@
+{
+  "operations": [
+    {
+      "as": "lantern",
+      "op": "exercise",
+      "args": [
+        {
+          "id": "lantern",
+          "title": "灯笼",
+          "sheet": {
+            "width": 64,
+            "height": 48,
+            "axis": 32
+          },
+          "strokes": [
+            {
+              "id": "rim",
+              "tool": "trace",
+              "vertices": [
+                [
+                  32,
+                  9
+                ],
+                [
+                  24,
+                  13
+                ],
+                [
+                  21,
+                  23
+                ],
+                [
+                  26,
+                  34
+                ],
+                [
+                  38,
+                  34
+                ],
+                [
+                  43,
+                  23
+                ],
+                [
+                  40,
+                  13
+                ],
+                [
+                  32,
+                  9
+                ]
+              ]
+            },
+            {
+              "id": "wick",
+              "tool": "guide",
+              "vertices": [
+                [
+                  32,
+                  16
+                ],
+                [
+                  32,
+                  25
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "sleeve",
+      "op": "exercise",
+      "args": [
+        {
+          "id": "sleeve",
+          "title": "起手袖口",
+          "sheet": {
+            "width": 64,
+            "height": 48,
+            "axis": 32
+          },
+          "strokes": [
+            {
+              "id": "cuff",
+              "tool": "trace",
+              "vertices": [
+                [
+                  32,
+                  14
+                ],
+                [
+                  44,
+                  18
+                ],
+                [
+                  47,
+                  24
+                ],
+                [
+                  43,
+                  27
+                ]
+              ]
+            },
+            {
+              "id": "elbow",
+              "tool": "guide",
+              "vertices": [
+                [
+                  32,
+                  14
+                ],
+                [
+                  28,
+                  21
+                ],
+                [
+                  32,
+                  27
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "east",
+      "op": "cabinet",
+      "args": [
+        {
+          "id": "east",
+          "label": "东箱",
+          "bed": {
+            "width": 64,
+            "height": 48
+          },
+          "face": "front"
+        }
+      ]
+    },
+    {
+      "as": "west",
+      "op": "cabinet",
+      "args": [
+        {
+          "id": "west",
+          "label": "西箱",
+          "bed": {
+            "width": 64,
+            "height": 48
+          },
+          "face": "rear"
+        }
+      ]
+    },
+    {
+      "as": "stock",
+      "op": "receive",
+      "args": [
+        {
+          "id": "class-stock",
+          "kind": "clear",
+          "width": 64,
+          "height": 48,
+          "sheets": 2
+        }
+      ]
+    },
+    {
+      "as": "ruler",
+      "op": "ruler",
+      "args": [
+        {
+          "id": "workshop-ruler",
+          "rig": "wood-jig",
+          "revision": 1,
+          "squares": {
+            "hinge-pin": 16,
+            "hinge-notch": 9,
+            "pin-notch": 25
+          },
+          "tolerance": 0,
+          "minimum": 1
+        }
+      ]
+    },
+    {
+      "as": "camera",
+      "op": "capture",
+      "args": [
+        {
+          "images": [
+            {
+              "id": "intro-shot",
+              "scope": {
+                "lesson": "intro",
+                "cabinet": "east",
+                "rig": "wood-jig",
+                "take": "e-one"
+              },
+              "at": 12,
+              "active": true,
+              "reader": "scanner",
+              "marks": [
+                {
+                  "mark": "hinge",
+                  "point": [
+                    0,
+                    0
+                  ],
+                  "valid": true
+                },
+                {
+                  "mark": "pin",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "valid": true
+                },
+                {
+                  "mark": "notch",
+                  "point": [
+                    3,
+                    0
+                  ],
+                  "valid": true
+                }
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "id": "intro-note",
+              "scope": {
+                "lesson": "intro",
+                "cabinet": "east",
+                "rig": "wood-jig",
+                "take": "e-one"
+              },
+              "at": 13,
+              "active": true,
+              "observer": "mei",
+              "face": "front"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "gauge",
+      "op": "survey",
+      "args": [
+        {
+          "id": "intro-ruler",
+          "scope": {
+            "lesson": "intro",
+            "cabinet": "east",
+            "rig": "wood-jig",
+            "take": "e-one"
+          },
+          "through": 18,
+          "ruler": "workshop-ruler"
+        }
+      ]
+    },
+    {
+      "as": "layout",
+      "op": "mount",
+      "args": [
+        {
+          "id": "intro-plates",
+          "title": "灯笼入门",
+          "sheets": [
+            {
+              "id": "intro-sheet",
+              "layers": [
+                {
+                  "exercise": "lantern",
+                  "direction": "paper"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "lesson",
+      "op": "schedule",
+      "args": [
+        {
+          "id": "intro",
+          "mode": "dedicated",
+          "sittings": [
+            {
+              "id": "east-class",
+              "scope": {
+                "lesson": "intro",
+                "cabinet": "east",
+                "rig": "wood-jig",
+                "take": "e-one"
+              },
+              "begin": 20,
+              "end": 30,
+              "survey": "intro-ruler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "as": "printed",
+      "op": "authorize",
+      "args": [
+        {
+          "id": "intro-ticket",
+          "lesson": "intro",
+          "layout": "intro-plates",
+          "lot": "class-stock",
+          "operator": "梅",
+          "issued": 19,
+          "assignments": {
+            "east-class": "intro-sheet"
+          }
+        }
+      ]
+    },
+    {
+      "as": "picked",
+      "op": "claim",
+      "args": [
+        {
+          "ticket": "intro-ticket",
+          "sitting": "east-class",
+          "cabinet": "east",
+          "staff": "mei",
+          "at": 22
+        }
+      ]
+    },
+    {
+      "as": "returned",
+      "op": "return",
+      "args": [
+        {
+          "claim": {
+            "from": [
+              "picked",
+              "claim",
+              "id"
+            ]
+          },
+          "digest": {
+            "from": [
+              "picked",
+              "claim",
+              "digest"
+            ]
+          },
+          "at": 28
+        }
+      ]
+    },
+    {
+      "as": "inventory",
+      "op": "stock",
+      "args": [
+        "class-stock"
+      ]
+    }
+  ]
+}

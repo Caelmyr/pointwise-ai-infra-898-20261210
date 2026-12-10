@@ -1,0 +1,67 @@
+{
+  "operations": [
+    {
+      "as": "recheck",
+      "op": "capture",
+      "args": [
+        {
+          "images": [
+            {
+              "id": "offtake-camera",
+              "scope": {
+                "lesson": "lesson",
+                "cabinet": "west",
+                "rig": "wood-jig",
+                "take": "w-one"
+              },
+              "at": 23,
+              "active": true,
+              "reader": "scanner",
+              "marks": [
+                {
+                  "mark": "hinge",
+                  "point": [
+                    19,
+                    37
+                  ],
+                  "valid": true
+                },
+                {
+                  "mark": "pin",
+                  "point": [
+                    19,
+                    41
+                  ],
+                  "valid": true
+                },
+                {
+                  "mark": "notch",
+                  "point": [
+                    22,
+                    37
+                  ],
+                  "valid": true
+                }
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "id": "offtake-note",
+              "scope": {
+                "lesson": "lesson",
+                "cabinet": "west",
+                "rig": "wood-jig",
+                "take": "w-one"
+              },
+              "at": 24,
+              "active": true,
+              "observer": "mei",
+              "face": "front"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
